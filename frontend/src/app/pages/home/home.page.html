@@ -1,0 +1,26 @@
+<div class="flex align-items-center justify-content-center min-h-screen surface-ground p-4">
+  <p-card header="My Project" subheader="Application catalog" styleClass="w-full md:w-30rem">
+  <ng-template #header>
+    <div class="flex align-items-center justify-content-center p-4 surface-100">
+      <i class="pi pi-box text-4xl text-primary"></i>
+    </div>
+  </ng-template>
+
+  <p class="m-0 line-height-3">
+    Welcome to the application. Version information is loaded from the backend API on startup.
+  </p>
+
+  <ng-template #footer>
+    <div class="flex flex-column gap-1 text-sm text-color-secondary">
+      @if (version) {
+        <span>Version {{ version.version }}</span>
+        <span>Build {{ version.build }}</span>
+      } @else if (error) {
+        <span class="text-red-500">{{ error }}</span>
+      } @else {
+        <span>Loading version information...</span>
+      }
+    </div>
+  </ng-template>
+  </p-card>
+</div>
